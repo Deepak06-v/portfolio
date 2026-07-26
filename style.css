@@ -1,0 +1,149 @@
+@import url('https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&family=Dancing+Script:wght@400..700&family=League+Script&family=Oooh+Baby&display=swap');
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  /* Dark background so the reveal is obvious */
+  background-color: #111; 
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Dancing Script', cursive;
+  overflow: hidden;
+}
+
+/* 
+  Z-INDEX LAYERING:
+  site-content = 1 (bottom)
+  curtain = 10 (middle)
+  animation-wrapper = 20 (top)
+*/
+
+.site-content {
+  position: absolute;
+  background-color: #083582;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 1;
+  background-image: url('Above\ the\ Clouds.jpg');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+    opacity: 50%;
+}
+
+.animation-wrapper {
+  position: relative;
+  z-index: 20; /* Ensures text sits above the curtain */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* The container for the 7 boxes */
+.curtain {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  z-index: 10; 
+}
+
+/* Each individual box */
+.box {
+  flex: 1; /* Makes all 7 boxes equal width */
+  height: 100%;
+  background-color: #00112e; /* The light blue moved here */
+  /* Optional: Adds a tiny border between boxes for a cooler mechanical reveal */
+  border-right: 1px solid rgba(255, 255, 255, 0.1); 
+}
+.box:last-child {
+  border-right: none;
+}
+
+/* Keep all your other text styles exactly the same below here */
+.text-container {
+  /* Relative positioning so the absolute child stays inside */
+  position: relative;
+  font-size: 4rem;
+  text-align: center;
+}
+
+/* The transparent outline layer */
+.text-outline {
+  margin: 0;
+  color: transparent;
+  -webkit-text-stroke: 0.5px white;
+}
+
+/* The solid fill layer that will be animated */
+.text-fill {
+  margin: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: white;
+  -webkit-text-stroke: 0.5px white; 
+  white-space: nowrap;
+  
+  /* 1. Create a custom CSS variable set to 100% */
+  --clip: 100%; 
+  
+  /* 2. Use that variable for the right inset */
+  -webkit-clip-path: inset(0% var(--clip) 0% 0%);
+  clip-path: inset(0% var(--clip) 0% 0%); 
+}
+
+/* Styling for the new language text */
+.intro-text {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 100;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  opacity: 0.8;
+  height: 24px; /* Fixed height stops the layout from jumping when text changes */
+}
+/* 1. Hide the browser's default arrow cursor */
+/* 1. Global (Keep this) */
+html, body, a, button, input {
+  cursor: none !important;
+}
+
+/* 2. Container (Keeps both cursor parts contained if needed, optional) */
+.custom-cursor-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 99999;
+}
+
+/* 3. Base style for both layers */
+.cursor-dot, .cursor-box {
+  position: absolute; /* Relative to the fixed container */
+  top: 0;
+  left: 0;
+  width: 48px;
+  height: 48px;
+  pointer-events: none;
+  filter: drop-shadow(0 0 5px rgba(0, 210, 255, 0.6));
+}
+
+/* 4. Ensure the dot sits cleanly on top of the box in case of extreme overlapping */
+.cursor-dot {
+  z-index: 2;
+}
+.cursor-box {
+  z-index: 1;
+}
