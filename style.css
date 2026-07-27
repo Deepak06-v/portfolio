@@ -1,18 +1,16 @@
 @import url('https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&family=Dancing+Script:wght@400..700&family=League+Script&family=Oooh+Baby&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Edu+VIC+WA+NT+Hand:wght@400..700&display=swap');
 
 /* --- GLOBAL RESET & BASE --- */
 html, body {
   margin: 0;
   padding: 0;
-  height: 100vh;
+  /* Removed height:100vh and flexbox to allow scrolling */
+  overflow-x: var(--clip); /* Prevents side-scrolling */
   background-color: #111; 
   color: white;
-  display: flex;
-  justify-content: center;
-  align-items: center;
   font-family: 'Dancing Script', cursive;
-  overflow: hidden;
   cursor: none !important;
 }
 
@@ -22,14 +20,15 @@ a, button, input {
 
 /* --- LAYER 1: SITE CONTENT (z-index: 1) --- */
 .site-content {
-  position: absolute;
-  background-color: #083582;
+  /* THE MAGIC: Sticky keeps it pinned to the screen while scrolling! */
+  position: sticky; 
   top: 0;
   left: 0;
   width: 100%;
   height: 100vh;
   display: flex;
   z-index: 1;
+  overflow: hidden;
 }
 
 .bg-image {
@@ -65,7 +64,7 @@ a, button, input {
 
 /* --- LAYER 2: THE CURTAIN (z-index: 10) --- */
 .curtain {
-  position: absolute;
+  position: fixed; /* Changed from absolute to fixed so it survives scrolling */
   top: 0;
   left: 0;
   width: 100%;
@@ -87,7 +86,10 @@ a, button, input {
 
 /* --- LAYER 3: INTRO TEXT ANIMATION (z-index: 20) --- */
 .animation-wrapper {
-  position: relative;
+  position: fixed; /* Changed to fixed to stay perfectly centered on load */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   z-index: 20;
   display: flex;
   flex-direction: column;
@@ -178,7 +180,7 @@ a, button, input {
 
 /* --- SEAMLESS INFINITE VERTICAL STRIP (z-index: 6) --- */
 .left-strip {
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
   width: 75px;
@@ -356,10 +358,969 @@ a, button, input {
   letter-spacing: 2px;
   font-weight: 200;
 }
-#down{
+/* --- SCROLL DOWN INDICATOR (Lower Middle) --- */
+.scroll-indicator {
   position: absolute;
-  top: 88vh;
-  left: 48vw;
-  font-weight: 100;
-  color: white; 
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 5;
+}
+
+.scroll-text {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 4px;
+  color: rgba(255, 255, 255, 0.712);
+  margin-bottom: 0px;
+  text-transform: uppercase;
+}
+
+/* Container for the arrows */
+.arrows {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Base Arrow Styling */
+.arrow {
+  width: 24px;
+  height: 24px;
+  /* Negative margin pulls them tightly together like a military chevron */
+  margin-top: -12px; 
+  opacity: 0;
+  /* 1.5s loop duration */
+  animation: cascadeDown 1.5s infinite; 
+}
+
+/* Stagger the animation delays for the 1-2-3 flow effect */
+.arrow:nth-child(1) { animation-delay: 0s; }
+.arrow:nth-child(2) { animation-delay: 0.15s; }
+.arrow:nth-child(3) { animation-delay: 0.30s; }
+
+/* The Keyframe Animation */
+@keyframes cascadeDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(0px);
+    stroke: #03cbf8b3; /* Lights up with your brand cyan color */
+  }
+  80%, 100% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.next-page {
+  position: relative;
+  z-index: 5; /* Higher than .site-content (1), so it stacks OVER it */
+  width: 100%;
+  min-height: 100vh;
+  background: #040f23; /* Darker solid color to hide the main page behind it */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 5rem 10%;
+  box-sizing: border-box;
+  /* Adds a subtle drop shadow at the top to emphasize it sliding over */
+  box-shadow: 0 -20px 50px rgba(0, 0, 0, 0.7);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.about-content {
+  max-width: 800px;
+  text-align: center;
+}
+
+.about-content h2 {
+  font-size: 3.5rem;
+  color: white;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+
+.about-content p {
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.6;
+  margin-bottom: 3rem;
+}
+
+/* Initial state for JS animation */
+.reveal-text, .reveal-card {
+  opacity: 0;
+  transform: translateY(60px);
+}
+
+/* Enables smooth scrolling when clicking side nav links */
+html {
+  scroll-behavior: smooth;
+}
+
+/* --- TIMELINE SIDE NAVIGATION --- */
+.side-nav {
+  position: fixed;
+  right: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  z-index: 50;
+  opacity: 0; /* Hidden on main page */
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+/* GSAP will add this class when scrolling down */
+.side-nav.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.side-nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 15px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* The Text Label (Hidden by default) */
+.nav-label {
+  color: #888;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0; /* Invisible initially */
+  transform: translateX(10px);
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+/* The Base Line */
+.line-container {
+  width: 25px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+  transition: width 0.3s ease;
+}
+
+/* The Fill Progress Line */
+.line-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%; /* GSAP will control this */
+  background: #00d2ff;
+}
+
+/* --- HOVER & ACTIVE STATES --- */
+
+/* 1. When hovering ANY part of the nav, show ALL text labels */
+.side-nav:hover .nav-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* 2. Highlight text on hover */
+.side-nav-item:hover .nav-label {
+  color: #fff;
+}
+
+/* 3. The Active/Current Section styling */
+.side-nav-item.active .nav-label {
+  opacity: 1; /* Always show text for current section */
+  transform: translateX(0);
+  color: #00d2ff;
+}
+
+.side-nav-item.active .line-container {
+  width: 45px; /* Make the active line slightly longer */
+  background: rgba(255, 255, 255, 0.1);
+}
+/* ==========================================
+   CYBERPUNK ABOUT ME SECTION
+   ========================================== */
+
+/* Section Layout */
+.next-page {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  min-height: 100vh;
+  background: #040f23;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 6rem 8%;
+  box-sizing: border-box;
+  box-shadow: 0 -20px 50px rgba(0, 0, 0, 0.8);
+}
+
+.about-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+  width: 100%;
+}
+
+/* --- CYBERPUNK GLITCH HEADER --- */
+.cyber-glitch {
+  font-family: 'VT323', monospace;
+  font-size: 4rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  position: relative;
+  display: inline-block;
+  color: #fff;
+  letter-spacing: 8px;
+  text-shadow: 0 0 12px rgba(0, 210, 255, 0.6);
+  margin: 0;
+}
+
+/* Pseudo-elements for Glitch RGB split */
+.cyber-glitch::before,
+.cyber-glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  clip: rect(0, 0, 0, 0);
+}
+
+.cyber-glitch::before {
+  left: -2px;
+  text-shadow: -2px 0 #ff0055;
+  animation: glitch-anim 3s infinite linear alternate-reverse;
+}
+
+.cyber-glitch::after {
+  left: 2px;
+  text-shadow: -2px 0 #00d2ff;
+  animation: glitch-anim-2 2s infinite linear alternate-reverse;
+}
+
+/* Trigger glitch animation on hover */
+.cyber-glitch:hover::before {
+  animation: glitch-hover 0.25s infinite ease-in-out;
+}
+
+.cyber-glitch:hover::after {
+  animation: glitch-hover-2 0.25s infinite ease-in-out;
+}
+
+/* Keyframe Animations for Glitch */
+@keyframes glitch-anim {
+  0% { clip: rect(10px, 9999px, 30px, 0); }
+  20% { clip: rect(40px, 9999px, 15px, 0); }
+  40% { clip: rect(25px, 9999px, 50px, 0); }
+  60% { clip: rect(60px, 9999px, 10px, 0); }
+  80% { clip: rect(15px, 9999px, 45px, 0); }
+  100% { clip: rect(35px, 9999px, 20px, 0); }
+}
+
+@keyframes glitch-anim-2 {
+  0% { clip: rect(30px, 9999px, 10px, 0); }
+  25% { clip: rect(15px, 9999px, 55px, 0); }
+  50% { clip: rect(50px, 9999px, 20px, 0); }
+  75% { clip: rect(10px, 9999px, 40px, 0); }
+  100% { clip: rect(45px, 9999px, 30px, 0); }
+}
+
+@keyframes glitch-hover {
+  0% { transform: translate(3px, -2px); clip: rect(5px, 9999px, 25px, 0); }
+  20% { transform: translate(-3px, 2px); clip: rect(35px, 9999px, 15px, 0); }
+  40% { transform: translate(2px, 1px); clip: rect(15px, 9999px, 50px, 0); }
+  60% { transform: translate(-2px, -3px); clip: rect(55px, 9999px, 10px, 0); }
+  80% { transform: translate(3px, 1px); clip: rect(20px, 9999px, 40px, 0); }
+  100% { transform: translate(0, 0); clip: rect(0, 0, 0, 0); }
+}
+
+@keyframes glitch-hover-2 {
+  0% { transform: translate(-3px, 2px); clip: rect(25px, 9999px, 5px, 0); }
+  20% { transform: translate(3px, -1px); clip: rect(15px, 9999px, 45px, 0); }
+  40% { transform: translate(-1px, 3px); clip: rect(40px, 9999px, 20px, 0); }
+  60% { transform: translate(2px, -2px); clip: rect(10px, 9999px, 60px, 0); }
+  80% { transform: translate(-2px, 1px); clip: rect(35px, 9999px, 15px, 0); }
+  100% { transform: translate(0, 0); clip: rect(0, 0, 0, 0); }
+}
+
+/* --- TWO-COLUMN CONTAINER --- */
+.about-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4rem;
+  width: 100%;
+  max-width: 1200px;
+}
+
+/* --- LEFT INFO CYBER BOX --- */
+.about-info-box {
+  flex: 1.1;
+  position: relative;
+  background: rgba(2, 12, 28, 0.75);
+  border: 1px solid rgba(0, 210, 255, 0.25);
+  backdrop-filter: blur(12px);
+  padding: 2.5rem;
+  border-radius: 4px;
+  /* Chamfered cut corners for a tech aesthetic */
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+  box-shadow: 0 0 30px rgba(0, 210, 255, 0.05);
+}
+
+.info-title {
+  font-family: 'VT323', monospace;
+  color: #00d2ff;
+  font-size: 1.8rem;
+  letter-spacing: 2px;
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.about-info-box p {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.7;
+  margin-bottom: 2rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Glowing Cyber Corners */
+.box-corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #00d2ff;
+}
+.box-corner.top-left { top: -2px; left: -2px; border-right: none; border-bottom: none; }
+.box-corner.bottom-right { bottom: -2px; right: -2px; border-left: none; border-top: none; }
+
+/* --- RIGHT SCATTERED PHOTO STACK --- */
+.photo-stack {
+  flex: 0.9;
+  position: relative;
+  height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.photo-card {
+  position: absolute;
+  width: 240px;
+  height: 320px;
+  border-radius: 16px;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+  /* Smooth transition for hover transform and z-index */
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+              z-index 0.1s ease, 
+              border-color 0.3s ease,
+              box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.photo-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  background-size: cover;
+  background-position: center;
+  background-color: #0c1c38; /* Fallback dark color */
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.photo-inner span {
+  font-family: 'VT323', monospace;
+  font-size: 1.1rem;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 4px 10px;
+  border-radius: 4px;
+  letter-spacing: 2px;
+  border-left: 2px solid #00d2ff;
+}
+
+/* Default Angled Orientations */
+.photo-card.card-1 {
+  transform: rotate(-12deg) translate(-45px, -10px);
+  z-index: 1;
+}
+
+.photo-card.card-2 {
+  transform: rotate(6deg) translate(0px, 15px);
+  z-index: 2;
+}
+
+.photo-card.card-3 {
+  transform: rotate(-4deg) translate(50px, -20px);
+  z-index: 3;
+}
+
+/* HOVER EFFECT: Bring hovered card to top, un-tilt, and scale */
+.photo-card:hover {
+  z-index: 20 !important;
+  transform: rotate(0deg) scale(1.08) translate(0, -10px) !important;
+  border-color: #00d2ff;
+  box-shadow: 0 20px 40px rgba(0, 210, 255, 0.3);
+}
+
+/* Responsive breakpoint for mobile/smaller monitors */
+@media (max-width: 900px) {
+  .about-container {
+    flex-direction: column;
+    gap: 3rem;
+  }
+  .photo-stack {
+    width: 100%;
+    height: 360px;
+  }
+}
+/* ==========================================
+   MY JOURNEY TIMELINE STYLES
+   ========================================== */
+
+#journey {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: #020916;
+  padding: 6rem 8%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.journey-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+/* Timeline Wrapper */
+.timeline-container {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+/* --- CENTRAL LINE & FILL --- */
+.timeline-center-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+.timeline-line-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0%; /* Animated via GSAP */
+  background: linear-gradient(180deg, #00d2ff, #ff0055);
+  box-shadow: 0 0 10px #00d2ff;
+}
+
+/* --- TIMELINE ITEM LAYOUT --- */
+.timeline-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 5rem;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+/* Left & Right Column Positioning */
+.timeline-item.left {
+  justify-content: flex-start;
+}
+
+.timeline-item.right {
+  justify-content: flex-end;
+}
+
+/* --- DIAMOND MARKER NODE --- */
+.timeline-node {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  background: #020916;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  transform: translate(-50%, -50%) rotate(45deg);
+  z-index: 5;
+  transition: all 0.4s ease;
+}
+
+/* --- CARDS (42% width each) --- */
+.timeline-card {
+  width: 42%;
+  background: rgba(4, 18, 40, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  padding: 1.8rem;
+  border-radius: 6px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  transition: all 0.4s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.card-year {
+  font-family: 'VT323', monospace;
+  font-size: 1rem;
+  letter-spacing: 2px;
+  color: #888;
+  display: block;
+  margin-bottom: 0.5rem;
+  transition: color 0.4s ease;
+}
+
+.timeline-card h3 {
+  font-family: 'VT323';
+  font-size: 1.3rem;
+  color: #fff;
+  margin: 0 0 0.8rem 0;
+  letter-spacing: 0.5px;
+}
+
+.timeline-card p {
+  font-family: 'VT323';
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* --- SUBTLE NUMBERING (Opposite Side) --- */
+.timeline-number {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'VT323', monospace;
+  font-size: 2.2rem;
+  color: rgba(255, 255, 255, 0.12); /* Subtle and dim by default */
+  letter-spacing: 3px;
+  transition: all 0.4s ease;
+  user-select: none;
+}
+
+.timeline-item.left .timeline-number {
+  right: 10%;
+}
+
+.timeline-item.right .timeline-number {
+  left: 10%;
+}
+
+/* ==========================================
+   ACTIVE STATE (WHEN SCROLL REACHES NODE)
+   ========================================== */
+
+/* Diamond lit up */
+.timeline-item.active .timeline-node {
+  background: #00d2ff;
+  border-color: #00d2ff;
+  box-shadow: 0 0 12px #00d2ff, 0 0 25px rgba(0, 210, 255, 0.5);
+  transform: translate(-50%, -50%) rotate(45deg) scale(1.2);
+}
+
+/* Card lit up with subtle neon accent */
+.timeline-item.active .timeline-card {
+  border-color: rgba(0, 210, 255, 0.4);
+  background: rgba(4, 22, 50, 0.85);
+  box-shadow: 0 10px 30px rgba(0, 210, 255, 0.12);
+  transform: translateY(-4px);
+}
+
+.timeline-item.active .card-year {
+  color: #00d2ff;
+}
+
+/* Subtle Numbering lit up slightly */
+.timeline-item.active .timeline-number {
+  color: rgba(0, 210, 255, 0.4);
+  text-shadow: 0 0 10px rgba(0, 210, 255, 0.2);
+}
+
+/* Responsive adjustment for small screens */
+@media (max-width: 768px) {
+  .timeline-center-line { left: 30px; }
+  .timeline-node { left: 30px; }
+  .timeline-item.left, .timeline-item.right { justify-content: flex-end; }
+  .timeline-card { width: calc(100% - 70px); }
+  .timeline-number { display: none; } /* Hide side numbers on small phones */
+}
+.nav-label{
+  font-family: 'VT323';
+}
+.about-info-box p{
+  font-family: 'VT323';
+  letter-spacing: 1.5px;  
+}
+/* ==========================================
+   PROJECTS STACKING SECTION
+   ========================================== */
+
+#projects {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: #01050b;
+  padding: 6rem 8% 8rem 8%;
+  box-sizing: border-box;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 5rem;
+}
+/* Container for the cards */
+/* Container for the cards */
+.projects-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* --- NATIVE 60FPS STACKING CARD --- */
+.project-card {
+  position: sticky;
+  /* Staggered sticky top offsets */
+  top: calc(100px + (var(--card-index) * 32px));
+  
+  /* Scroll space before the next card arrives */
+  margin-bottom: 50vh; 
+  
+  /* Guarantee stacking order */
+  z-index: calc(10 + var(--card-index)); 
+  
+  /* Preps GPU for zero-lag scrolling */
+  will-change: transform;
+  transform: translateZ(0); 
+}
+
+/* Last card margin reset */
+.project-card:last-child {
+  margin-bottom: 0px;
+}
+
+/* THE SPACER: Gives Card 4 physical DOM height to stay stuck 
+   before the GitHub button scrolls into view */
+.projects-spacer {
+  height: 70vh;
+  pointer-events: none;
+}
+
+/* Card Visual Design */
+.project-content {
+  display: flex;
+  height: 500px;
+  background: rgba(4, 18, 40, 0.95);
+  border: 1px solid rgba(0, 210, 255, 0.3);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 -15px 35px rgba(0, 0, 0, 0.9), 
+              0 0 25px rgba(0, 210, 255, 0.15);
+  backdrop-filter: blur(15px);
+  transform-origin: top center;
+}
+
+/* Left Side: Info */
+.project-info {
+  flex: 1;
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+.project-number {
+  font-family: 'VT323', monospace;
+  font-size: 4rem;
+  color: rgba(255, 255, 255, 0.05);
+  position: absolute;
+  top: 10px;
+  left: 20px;
+  font-weight: bold;
+}
+
+.project-info h3 {
+  font-family: 'VT323';
+  font-size: 2rem;
+  color: #fff;
+  margin: 0 0 1rem 0;
+  z-index: 2;
+}
+
+.project-info p {
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.6;
+  font-size: 1.05rem;
+  margin-bottom: 2rem;
+  z-index: 2;
+}
+
+/* Tech Stack Pills */
+.tech-stack {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+  z-index: 2;
+}
+
+.tech-pill {
+  font-family: 'VT323', monospace;
+  font-size: 1rem;
+  color: #00d2ff;
+  border: 1px solid rgba(0, 210, 255, 0.4);
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: rgba(0, 210, 255, 0.05);
+  letter-spacing: 1px;
+}
+
+/* Right Side: Image Screenshot */
+.project-image {
+  flex: 1;
+  background-size: cover;
+  background-position: center;
+  background-color: #0a1128;
+  position: relative;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Optional Overlay on Image */
+.project-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(4, 18, 40, 1) 0%, rgba(4, 18, 40, 0) 20%);
+}
+
+/* --- CYBER BUTTONS --- */
+.cyber-button {
+  display: inline-block;
+  align-self: flex-start;
+  font-family: 'VT323', monospace;
+  font-size: 1.2rem;
+  color: #000;
+  background: #00d2ff;
+  padding: 10px 24px;
+  text-decoration: none;
+  font-weight: bold;
+  letter-spacing: 2px;
+  position: relative;
+  transition: all 0.3s ease;
+  z-index: 2;
+  /* Chamfered edge */
+  clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
+}
+
+.cyber-button:hover {
+  background: #fff;
+  box-shadow: 0 0 20px rgba(0, 210, 255, 0.8);
+}
+
+/* The GitHub See More Container */
+.github-more-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 4rem;
+}
+
+.cyber-button.outline {
+  background: transparent;
+  color: #00d2ff;
+  border: 2px solid #00d2ff;
+  /* For outlined buttons with clip-path, standard borders glitch, so we use a background hack or box-shadow */
+  clip-path: none;
+  border-radius: 0;
+}
+
+.cyber-button.outline:hover {
+  background: #00d2ff;
+  color: #000;
+}
+
+/* Responsive adjustment for small screens */
+@media (max-width: 900px) {
+  .project-content {
+    flex-direction: column;
+    height: auto;
+  }
+  .project-image {
+    min-height: 250px;
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .project-image::after {
+    background: linear-gradient(to bottom, rgba(4, 18, 40, 1) 0%, rgba(4, 18, 40, 0) 20%);
+  }
+}
+.projects-container{
+  font-family: 'VT323';
+}
+#Linkss{
+  display: flex;  
+}
+/* ==========================================
+   ARCHIVE DRAGGABLE STRIP
+   ========================================== */
+
+.archive-section {
+  width: 100%;
+  padding: 4rem 0 8rem 0;
+  background: #01050b;
+  overflow: hidden;
+}
+
+.archive-header {
+  padding-left: 8%;
+  margin-bottom: 2rem;
+}
+
+.archive-header h3 {
+  font-size: 2rem;
+  margin: 0;
+}
+
+/* The outer window (hides scrollbars) */
+.archive-drag-container {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  cursor: grab;
+  padding-bottom: 20px; /* Space for box shadows */
+  
+  /* Hide standard scrollbars */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;  /* IE and Edge */
+}
+.archive-drag-container::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
+
+/* When the user is actively dragging */
+.archive-drag-container.active {
+  cursor: grabbing;
+}
+
+/* The track holding the cards */
+.archive-track {
+  display: flex;
+  gap: 20px;
+  padding: 0 8%;
+  width: max-content;
+}
+
+/* --- ARCHIVE CARDS --- */
+.archive-card {
+  position: relative;
+  height: 350px;
+  background: #0a1128;
+  border: 1px solid rgba(0, 210, 255, 0.2);
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: border-color 0.3s ease;
+  user-select: none; /* Prevents highlighting text while dragging */
+}
+
+.archive-card:hover {
+  border-color: #00d2ff;
+}
+
+/* Pinterest-style different widths */
+.archive-card.size-sm { width: 300px; }
+.archive-card.size-md { width: 450px; }
+.archive-card.size-lg { width: 600px; }
+
+/* Card Background Image */
+.archive-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.6;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.archive-card:hover .archive-bg {
+  transform: scale(1.05);
+  opacity: 0.3; /* Dims the image on hover so text is readable */
+}
+
+/* Card Content (Hidden by default, slides up on hover) */
+.archive-content {
+  position: absolute;
+  bottom: -20px;
+  left: 0;
+  width: 100%;
+  padding: 20px;
+  background: linear-gradient(to top, rgba(1, 5, 11, 0.95) 0%, rgba(1, 5, 11, 0) 100%);
+  opacity: 0;
+  transition: all 0.4s ease;
+  pointer-events: none; /* So the drag script works properly */
+}
+
+.archive-card:hover .archive-content {
+  bottom: 0;
+  opacity: 1;
+}
+
+.archive-content h4 {
+  font-family: 'VT323', monospace;
+  color: #00d2ff;
+  font-size: 1.5rem;
+  margin: 0 0 5px 0;
+}
+
+.archive-content p {
+  color: #fff;
+  font-family: system-ui, sans-serif;
+  font-size: 0.9rem;
+  margin: 0;
+  line-height: 1.4;
 }

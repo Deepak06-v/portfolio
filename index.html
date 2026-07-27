@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,75 +8,94 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
   <!-- 1. Main site content revealed under the curtain -->
-  <main class="site-content">
-    <!-- Seamless Infinite Vertical Strip -->
-    <aside class="left-strip">
-      <div class="marquee-track">
-        
-        <!-- GROUP 1 -->
-        <div class="marquee-content">
-          <span>INSPIRE</span>
-          <span>RÊVER</span>
-          <span>CREATE</span>
-          <span class="highlight">PORTFOLIO</span>
-          <span>夢を見る</span>
-          <span>PERSEVERE</span>
-          <span>BELIEVE</span>
-          <span>MOTIVATE</span>
-        </div>
-
-        <!-- GROUP 2 (Exact duplicate for 100% seamless looping) -->
-        <div class="marquee-content" aria-hidden="true">
-          <span>INSPIRE</span>
-          <span>RÊVER</span>
-          <span>CREATE</span>
-          <span class="highlight">PORTFOLIO</span>
-          <span>夢を見る</span>
-          <span>PERSEVERE</span>
-          <span>BELIEVE</span>
-          <span>MOTIVATE</span>
-        </div>
-
+  <aside class="left-strip">
+    <div class="marquee-track">
+      <!-- GROUP 1 -->
+      <div class="marquee-content">
+        <span>INSPIRE</span>
+        <span>RÊVER</span>
+        <span>CREATE</span>
+        <span class="highlight">PORTFOLIO</span>
+        <span>夢を見る</span>
+        <span>PERSEVERE</span>
+        <span>BELIEVE</span>
+        <span>MOTIVATE</span>
       </div>
-    </aside>
+      <!-- GROUP 2 -->
+      <div class="marquee-content" aria-hidden="true">
+        <span>INSPIRE</span>
+        <span>RÊVER</span>
+        <span>CREATE</span>
+        <span class="highlight">PORTFOLIO</span>
+        <span>夢を見る</span>
+        <span>PERSEVERE</span>
+        <span>BELIEVE</span>
+        <span>MOTIVATE</span>
+      </div>
+    </div>
+  </aside>
+  <main class="site-content track-section" id="home">
+    <!-- Seamless Infinite Vertical Strip -->
+
     <div class="bg-image"></div>
     <div class="vignette"></div>
     <div id="main-content">
-        <div id="coordinates">
-            <h2>14.4541 N  -  75.3931 E</h2>
-            <h3>Hirekerur</h3>
+      <div id="coordinates">
+        <h2>14.4541 N - 75.3931 E</h2>
+        <h3>Hirekerur</h3>
+      </div>
+      <div id="name">Deepak</div>
+      <div id="info">AI-ML Student </div>
+
+      <!-- BOTTOM SCROLL INDICATOR -->
+      <div class="scroll-indicator">
+        <div class="scroll-text">SCROLL DOWN</div>
+        <div class="arrows">
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
         </div>
-        <div id="name">
-            Deepak
-        </div>
-        <div id="info">
-          AI-ML Student 
-        </div>
-        <div id="down">
-          <h2>scroll down</h2>
-        </div>
+      </div>
     </div>
   </main>
 
-  <!-- MENU BUTTON (Top Right) -->
+  <!-- MENU BUTTON -->
   <div class="menu-toggle">MENU</div>
 
   <!-- FULLSCREEN NAV OVERLAY -->
   <nav class="nav-overlay">
     <div class="nav-links">
-      <a href="#" class="nav-link" data-text="01 ABOUT">ABOUT</a>
-      <a href="#" class="nav-link" data-text="02 MY JOURNEY">MY JOURNEY</a>
-      <a href="#" class="nav-link" data-text="03 PROJECTS">PROJECTS</a>
-      <a href="#" class="nav-link" data-text="04 SKILLS">SKILLS</a>
-      <a href="#" class="nav-link" data-text="05 CONTACT">CONTACT</a>
+      <a href="#about" class="nav-link" data-text="01 ABOUT">ABOUT</a>
+      <a href="#journey" class="nav-link" data-text="02 MY JOURNEY">MY JOURNEY</a>
+      <a href="#projects" class="nav-link" data-text="03 PROJECTS">PROJECTS</a>
+      <a href="#skills" class="nav-link" data-text="04 SKILLS">SKILLS</a>
+      <a href="#contact" class="nav-link" data-text="05 CONTACT">CONTACT</a>
       <div id="social-media">
-        <a href="#" class="social-link"><p>Linkedin</p></a> 
-        <a href="#" class="social-link"><p>Gmail</p></a>
-        <a href="#" class="social-link"><p>Github</p></a>
-        <a href="#" class="social-link"><p>Phone</p></a>
+        <a href="https://www.linkedin.com/in/deepak-v-64619a397/" class="social-link">
+          <p>Linkedin</p>
+        </a>
+        <a href="deepakwali2006@gmail.com" class="social-link">
+          <p>Gmail</p>
+        </a>
+        <a href="https://github.com/Deepak06-v" class="social-link">
+          <p>Github</p>
+        </a>
+        <a href="9353213420" class="social-link">
+          <p>Phone</p>
+        </a>
       </div>
     </div>
   </nav>
@@ -102,17 +122,14 @@
 
   <!-- 4. Custom dual-layer cursor -->
   <div class="custom-cursor-container">
-    <!-- Elastic Bracket Box -->
     <div class="cursor-box">
       <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M 10 17 V 10 H 17" stroke="#00d2ff" stroke-width="2" stroke-linecap="square"/>
-        <path d="M 31 10 H 38 V 17" stroke="#00d2ff" stroke-width="2" stroke-linecap="square"/>
-        <path d="M 10 31 V 38 H 17" stroke="#00d2ff" stroke-width="2" stroke-linecap="square"/>
-        <path d="M 31 38 H 38 V 31" stroke="#00d2ff" stroke-width="2" stroke-linecap="square"/>
+        <path d="M 10 17 V 10 H 17" stroke="#00d2ff" stroke-width="2" stroke-linecap="square" />
+        <path d="M 31 10 H 38 V 17" stroke="#00d2ff" stroke-width="2" stroke-linecap="square" />
+        <path d="M 10 31 V 38 H 17" stroke="#00d2ff" stroke-width="2" stroke-linecap="square" />
+        <path d="M 31 38 H 38 V 31" stroke="#00d2ff" stroke-width="2" stroke-linecap="square" />
       </svg>
     </div>
-
-    <!-- Free-Moving Central Dot -->
     <div class="cursor-dot">
       <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -129,8 +146,350 @@
     </div>
   </div>
 
-  <!-- GSAP Core & Main JS -->
+  <!-- NEXT PAGE CONTENT -->
+  <!-- CYBERPUNK ABOUT ME SECTION -->
+  <section class="next-page track-section" id="about">
+
+    <!-- Top Middle Cyberpunk Glitch Title -->
+    <div class="about-header">
+      <h2 class="cyber-glitch" data-text="ABOUT ME">ABOUT ME</h2>
+    </div>
+
+    <div class="about-container">
+
+      <!-- LEFT: Info Cyber Box -->
+      <div class="about-info-box reveal-text">
+        <div class="box-corner top-left"></div>
+        <div class="box-corner bottom-right"></div>
+
+        <h3 class="info-title">SYS_INIT // MY JOURNEY</h3>
+        <p>
+          I'm Deepak, a Artificial Intelligence - Machine Learning student, passionate about
+          Full-Stack Development. I enjoy building end-to-end AI applications that combine intelligent algorithms with
+          scalable software engineering. My interests go beyond developing machine learning models—I design complete
+          systems from data preprocessing and model training to backend development, intuitive user interfaces, and
+          cloud deployment.
+
+          My primary project, Precision Engine, is an AI-powered AutoML platform built with React, FastAPI, MongoDB,
+          Appwrite, and Scikit-learn. I'm continuously evolving it into a production-grade AI data science copilot with
+          explainability and intelligent automation.
+
+          I enjoy learning emerging AI technologies, solving real-world problems, and building intelligent, scalable
+          software that delivers practical impact. My goal is to create AI products that bridge the gap between machine
+          learning research and real-world deployment.
+        </p>
+      </div>
+
+      <!-- RIGHT: Scattered Photo Stack -->
+      <div class="photo-stack reveal-text">
+
+        <!-- Card 1 (Back Left) -->
+        <div class="photo-card card-1">
+          <div class="photo-inner" style="background-image: url('photo1.jpg');">
+            <span>01 // DEV</span>
+          </div>
+        </div>
+
+        <!-- Card 2 (Middle) -->
+        <div class="photo-card card-2">
+          <div class="photo-inner" style="background-image: url('photo2.jpg');">
+            <span>02 // AI_LAB</span>
+          </div>
+        </div>
+
+        <!-- Card 3 (Front Right) -->
+        <div class="photo-card card-3">
+          <div class="photo-inner" style="background-image: url('photo3.jpg');">
+            <span>03 // CREATIVE</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+  <!-- CYBERPUNK MY JOURNEY TIMELINE SECTION -->
+  <section class="next-page track-section" id="journey">
+
+    <!-- Top Middle Cyberpunk Header -->
+    <div class="journey-header">
+      <h2 class="cyber-glitch" data-text="MY JOURNEY">MY JOURNEY</h2>
+    </div>
+
+    <div class="timeline-container">
+      <!-- Central Line Track & Animated Fill -->
+      <div class="timeline-center-line">
+        <div class="timeline-line-progress"></div>
+      </div>
+
+      <!-- ITEM 1: LEFT CARD / RIGHT NUMBER -->
+      <div class="timeline-item left">
+        <div class="timeline-node"></div>
+        <div class="timeline-card">
+          <span class="card-year">2022 // MILESTONE</span>
+          <h3>SSLC</h3>
+          <p>Completed My SSLC education in DRT High school. Hirekerur </p>
+        </div>
+        <div class="timeline-number">01/04</div>
+      </div>
+
+      <!-- ITEM 2: RIGHT CARD / LEFT NUMBER -->
+      <div class="timeline-item right">
+        <div class="timeline-node"></div>
+        <div class="timeline-card">
+          <span class="card-year">2022 - 2024 // MILESTONE</span>
+          <h3>PRE-UNIVERSITY(PCMB)</h3>
+          <p>Completed My Pre-University Education in DVS pu college. Shivamogga</p>
+        </div>
+        <div class="timeline-number">02/04</div>
+      </div>
+
+      <!-- ITEM 3: LEFT CARD / RIGHT NUMBER -->
+      <div class="timeline-item left">
+        <div class="timeline-node"></div>
+        <div class="timeline-card">
+          <span class="card-year">2024 - 2028 // MILESTONE</span>
+          <h3>BE IN AIML</h3>
+          <p>Currently studying Bachelor of Intelligence in Artificial intellingence and Machine learning in BMS college
+            of engineering. Bangalore</p>
+        </div>
+        <div class="timeline-number">03/04</div>
+      </div>
+
+      <!-- ITEM 4: RIGHT CARD / LEFT NUMBER -->
+      <div class="timeline-item right">
+        <div class="timeline-node"></div>
+        <div class="timeline-card">
+          <span class="card-year">2026 // PRESENT</span>
+          <h3>Doing something</h3>
+          <p>Building something.</p>
+        </div>
+        <div class="timeline-number">04/04</div>
+      </div>
+
+    </div>
+  </section>
+  <!-- CYBERPUNK PROJECTS SECTION -->
+  <section class="next-page track-section" id="projects">
+
+    <!-- Top Middle Cyberpunk Header -->
+    <div class="section-header">
+      <h2 class="cyber-glitch" data-text="PROJECTS">PROJECTS</h2>
+    </div>
+
+    <!-- Sticky Stacking Container -->
+    <div class="projects-container">
+
+      <!-- PROJECT CARD 1 -->
+      <div class="project-card" style="--card-index: 0;">
+        <div class="project-content">
+          <div class="project-info">
+            <span class="project-number">01</span>
+            <h3>Precision Engine – AI-Powered AutoML & Data Science Copilot</h3>
+            <p>A full-stack AutoML platform that automates data preprocessing, EDA, model training, comparison, and
+              AI-powered insights. Built with React, FastAPI, MongoDB, Appwrite, and Scikit-learn, featuring JWT
+              authentication, cloud deployment, and multi-user workspace support for production-ready machine learning
+              workflows.</p>
+            <div class="tech-stack">
+              <span class="tech-pill">React</span>
+              <span class="tech-pill">FastAPI</span>
+              <span class="tech-pill">MongoDB Atlas</span>
+              <span class="tech-pill">Python</span>
+              <span class="tech-pill">Scikit-learn</span>
+            </div>
+            <div id="linkss">
+              <a href="https://mlplatform-two.vercel.app/" class="cyber-button">LIVE LINK</a>
+              <a href="https://github.com/Deepak06-v/mlplatform" class="cyber-button">GITHUB</a>
+            </div>
+          </div>
+          <div class="project-image" style="background-image: url('project1.jpg');"></div>
+        </div>
+      </div>
+
+      <!-- PROJECT CARD 2 -->
+      <div class="project-card" style="--card-index: 1;">
+        <div class="project-content">
+          <div class="project-info">
+            <span class="project-number">02</span>
+            <h3>SMART EXPENSE TRACKER (MERN)</h3>
+            <p>Developed a full-stack expense tracking application that enables users to securely manage and analyze
+              their expenses. Features include JWT-based authentication, complete CRUD operations, category-wise expense
+              tracking, interactive charts for financial insights, and daily/monthly expense analysis. Built with a
+              responsive interface and RESTful APIs to deliver a seamless user experience across devices.</p>
+            <div class="tech-stack">
+              <span class="tech-pill">React</span>
+              <span class="tech-pill">Node.js</span>
+              <span class="tech-pill">Expressjs</span>
+              <span class="tech-pill">MongoDB</span>
+              <span class="tech-pill">TailwindCSS</span>
+            </div>
+            <div id="linkss">
+            <a href="https://github.com/Deepak06-v/ExpenseTracker" class="cyber-button">LIVE LINK</a>
+            <a href="https://github.com/Deepak06-v/ExpenseTracker" class="cyber-button">GITHUB</a>
+              </div>
+          </div>
+          <div class="project-image" style="background-image: url('project2.jpg');"></div>
+        </div>
+      </div>
+
+      <!-- PROJECT CARD 3 -->
+      <div class="project-card" style="--card-index: 2;">
+        <div class="project-content">
+          <div class="project-info">
+            <span class="project-number">03</span>
+            <h3>Dual-Model Satellite Image Classification System</h3>
+            <p>Built a full-stack deep learning application that classifies satellite images using both a custom CNN and a fine-tuned ResNet50 model. The system performs real-time inference, compares predictions, confidence scores, and inference times, and visualizes model agreement or disagreement to provide deeper insights into classification performance. Developed with a React frontend and FastAPI backend for an interactive and scalable AI experience.</p>
+            <div class="tech-stack">
+              <span class="tech-pill">React</span>
+              <span class="tech-pill">FastAPI</span>
+              <span class="tech-pill">Tensorflow/Keras</span>
+            <span class="tech-pill">ResNet50</span>
+            <span class="tech-pill">Python</span>
+            </div>
+            <div id="linkss">
+            <a href="https://github.com/Deepak06-v/Dual-Model-Satellite-Image-Classification-System"
+              class="cyber-button">LIVE LINK</a>
+            <a href="https://github.com/Deepak06-v/Dual-Model-Satellite-Image-Classification-System"
+              class="cyber-button">LIVE LINK</a>
+              </div>
+            </div>
+          <div class="project-image" style="background-image: url('project3.jpg');"></div>
+        </div>
+      </div>
+
+      <!-- PROJECT CARD 4 -->
+      <div class="project-card" style="--card-index: 3;">
+        <div class="project-content">
+          <div class="project-info">
+            <span class="project-number">04</span>
+            <h3>CYBER PORTFOLIO (THIS SITE)</h3>
+            <p>A highly interactive, GSAP-powered portfolio designed with a cyberpunk aesthetic to showcase my skills in
+              frontend and creative development.</p>
+            <div class="tech-stack">
+              <span class="tech-pill">HTML/CSS</span>
+              <span class="tech-pill">GSAP</span>
+              <span class="tech-pill">JavaScript</span>
+            </div>
+            <a href="#" class="cyber-button">LIVE LINK</a>
+          </div>
+          <div class="project-image" style="background-image: url('project4.jpg');"></div>
+        </div>
+      </div>
+      <div class="projects-spacer"></div>
+
+    </div>
+
+    <!-- ========================================== -->
+  <!-- ARCHIVE STRIP (Draggable & Auto-Scrolling) -->
+  <!-- ========================================== -->
+  <section class="archive-section track-section" id="archive">
+    
+    <div class="archive-header">
+      <h3 class="cyber-glitch" data-text="ARCHIVE // MORE WORK">ARCHIVE // MORE WORK</h3>
+    </div>
+
+    <!-- The Drag Container -->
+    <div class="archive-drag-container">
+      <div class="archive-track">
+        
+        <!-- CARD 1 (Standard) -->
+        <div class="archive-card size-sm">
+          <div class="archive-bg" style="background-image: url('archive1.jpg');"></div>
+          <div class="archive-content">
+            <h4>NEURAL STYLE TRANSFER</h4>
+            <p>Using GANs to apply cyberpunk aesthetics to real-world photos.</p>
+          </div>
+        </div>
+
+        <!-- CARD 2 (Wide) -->
+        <div class="archive-card size-lg">
+          <div class="archive-bg" style="background-image: url('archive2.jpg');"></div>
+          <div class="archive-content">
+            <h4>DATA PIPELINE ARCHITECTURE</h4>
+            <p>Scalable cloud infrastructure processing 10k events per second.</p>
+          </div>
+        </div>
+
+        <!-- CARD 3 (Medium) -->
+        <div class="archive-card size-md">
+          <div class="archive-bg" style="background-image: url('archive3.jpg');"></div>
+          <div class="archive-content">
+            <h4>3D THREE.JS PARTICLES</h4>
+            <p>Interactive webGL particle engine responding to audio frequencies.</p>
+          </div>
+        </div>
+
+        <!-- CARD 4 (Wide) -->
+        <div class="archive-card size-lg">
+          <div class="archive-bg" style="background-image: url('archive4.jpg');"></div>
+          <div class="archive-content">
+            <h4>ALGORITHMIC TRADING BOT</h4>
+            <p>Predictive models analyzing sentiment data for market signals.</p>
+          </div>
+        </div>
+
+        <!-- CARD 5 (Standard) -->
+        <div class="archive-card size-sm">
+          <div class="archive-bg" style="background-image: url('archive5.jpg');"></div>
+          <div class="archive-content">
+            <h4>SMART MIRROR OS</h4>
+            <p>Raspberry Pi based interface displaying real-time analytics.</p>
+          </div>
+        </div>
+
+        <!-- DUPLICATE CARDS FOR INFINITE LOOPING (Copy exact same cards here) -->
+        <div class="archive-card size-sm">
+          <div class="archive-bg" style="background-image: url('archive1.jpg');"></div>
+          <div class="archive-content">
+            <h4>NEURAL STYLE TRANSFER</h4>
+            <p>Using GANs to apply cyberpunk aesthetics to real-world photos.</p>
+          </div>
+        </div>
+        <!-- ... add a few more duplicates to ensure it fills the screen ... -->
+        
+      </div>
+    </div>
+  </section>
+
+    <!-- Bottom GitHub Button -->
+    <div class="github-more-container">
+      <a href="https://github.com/Deepak06-v/" target="_blank" class="cyber-button outline">
+        WANT TO SEE MORE? // VIEW GITHUB
+      </a>
+    </div>
+
+  </section>
+
+  <div class="side-nav">
+    <a href="#home" class="side-nav-item" data-target="home">
+      <span class="nav-label">Home</span>
+      <div class="line-container">
+        <div class="line-progress"></div>
+      </div>
+    </a>
+    <a href="#about" class="side-nav-item" data-target="about">
+      <span class="nav-label">About me</span>
+      <div class="line-container">
+        <div class="line-progress"></div>
+      </div>
+    </a>
+    <a href="#journey" class="side-nav-item" data-target="projects">
+      <span class="nav-label">My journey</span>
+      <div class="line-container">
+        <div class="line-progress"></div>
+      </div>
+    </a>
+    <a href="#projects" class="side-nav-item" data-target="projects">
+      <span class="nav-label">My projects</span>
+      <div class="line-container">
+        <div class="line-progress"></div>
+      </div>
+    </a>
+  </div>
+  <!-- GSAP Scripts -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="main.js"></script>
 </body>
+
 </html>
