@@ -4,14 +4,81 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GSAP Text Fill Animation</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- 1. Your actual website content that gets revealed -->
+  <!-- 1. Main site content revealed under the curtain -->
   <main class="site-content">
-    
+    <!-- Seamless Infinite Vertical Strip -->
+    <aside class="left-strip">
+      <div class="marquee-track">
+        
+        <!-- GROUP 1 -->
+        <div class="marquee-content">
+          <span>INSPIRE</span>
+          <span>RÊVER</span>
+          <span>CREATE</span>
+          <span class="highlight">PORTFOLIO</span>
+          <span>夢を見る</span>
+          <span>PERSEVERE</span>
+          <span>BELIEVE</span>
+          <span>MOTIVATE</span>
+        </div>
+
+        <!-- GROUP 2 (Exact duplicate for 100% seamless looping) -->
+        <div class="marquee-content" aria-hidden="true">
+          <span>INSPIRE</span>
+          <span>RÊVER</span>
+          <span>CREATE</span>
+          <span class="highlight">PORTFOLIO</span>
+          <span>夢を見る</span>
+          <span>PERSEVERE</span>
+          <span>BELIEVE</span>
+          <span>MOTIVATE</span>
+        </div>
+
+      </div>
+    </aside>
+    <div class="bg-image"></div>
+    <div class="vignette"></div>
+    <div id="main-content">
+        <div id="coordinates">
+            <h2>14.4541 N  -  75.3931 E</h2>
+            <h3>Hirekerur</h3>
+        </div>
+        <div id="name">
+            Deepak
+        </div>
+        <div id="info">
+          AI-ML Student 
+        </div>
+        <div id="down">
+          <h2>scroll down</h2>
+        </div>
+    </div>
   </main>
+
+  <!-- MENU BUTTON (Top Right) -->
+  <div class="menu-toggle">MENU</div>
+
+  <!-- FULLSCREEN NAV OVERLAY -->
+  <nav class="nav-overlay">
+    <div class="nav-links">
+      <a href="#" class="nav-link" data-text="01 ABOUT">ABOUT</a>
+      <a href="#" class="nav-link" data-text="02 MY JOURNEY">MY JOURNEY</a>
+      <a href="#" class="nav-link" data-text="03 PROJECTS">PROJECTS</a>
+      <a href="#" class="nav-link" data-text="04 SKILLS">SKILLS</a>
+      <a href="#" class="nav-link" data-text="05 CONTACT">CONTACT</a>
+      <div id="social-media">
+        <a href="#" class="social-link"><p>Linkedin</p></a> 
+        <a href="#" class="social-link"><p>Gmail</p></a>
+        <a href="#" class="social-link"><p>Github</p></a>
+        <a href="#" class="social-link"><p>Phone</p></a>
+      </div>
+    </div>
+  </nav>
 
   <!-- 2. The 7 vertical background boxes (The Curtain) -->
   <div class="curtain">
@@ -24,7 +91,7 @@
     <div class="box"></div>
   </div>
 
-  <!-- 3. Your existing text animation -->
+  <!-- 3. Intro text animation -->
   <div class="animation-wrapper">
     <div class="intro-text">Welcome</div>
     <div class="text-container">
@@ -32,35 +99,37 @@
       <h1 class="text-fill">Deepak V V</h1>
     </div>
   </div>
+
+  <!-- 4. Custom dual-layer cursor -->
   <div class="custom-cursor-container">
-  
-  <!-- 1. The Elastic Box Container (Brackets Only) -->
-  <div class="cursor-box">
-    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M 10 17 V 10 H 17" stroke="#00d2ff" stroke-width="2" stroke-linecap="square"/>
-      <path d="M 31 10 H 38 V 17" stroke="#00d2ff" stroke-width="2" stroke-linecap="square"/>
-      <path d="M 10 31 V 38 H 17" stroke="#00d2ff" stroke-width="2" stroke-linecap="square"/>
-      <path d="M 31 38 H 38 V 31" stroke="#00d2ff" stroke-width="2" stroke-linecap="square"/>
-    </svg>
+    <!-- Elastic Bracket Box -->
+    <div class="cursor-box">
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 10 17 V 10 H 17" stroke="#00d2ff" stroke-width="2" stroke-linecap="square"/>
+        <path d="M 31 10 H 38 V 17" stroke="#00d2ff" stroke-width="2" stroke-linecap="square"/>
+        <path d="M 10 31 V 38 H 17" stroke="#00d2ff" stroke-width="2" stroke-linecap="square"/>
+        <path d="M 31 38 H 38 V 31" stroke="#00d2ff" stroke-width="2" stroke-linecap="square"/>
+      </svg>
+    </div>
+
+    <!-- Free-Moving Central Dot -->
+    <div class="cursor-dot">
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="dot-glow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="2" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+        <circle cx="24" cy="24" r="3.5" fill="#00d2ff" filter="url(#dot-glow)" />
+      </svg>
+    </div>
   </div>
 
-  <!-- 2. The Free-Moving Dot Container (Circle & Glow Only) -->
-  <div class="cursor-dot">
-    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <filter id="dot-glow" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="2" result="blur" />
-          <feMerge>
-            <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-      </defs>
-      <circle cx="24" cy="24" r="3.5" fill="#00d2ff" filter="url(#dot-glow)" />
-    </svg>
-  </div>
-
-</div><!-- GSAP Core -->
+  <!-- GSAP Core & Main JS -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="main.js"></script>
 </body>
