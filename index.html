@@ -462,6 +462,69 @@
     </div>
 
   </section>
+  <!-- ========================================== -->
+  <!-- SKILLS SECTION (Terminal Matrix)           -->
+  <!-- ========================================== -->
+  <section class="skills-terminal-section" id="skills">
+    
+    <!-- ADDED: The Section Title -->
+    <div class="skills-header">
+      <h3 class="cyber-glitch" data-text="SYSTEM.SKILLS //">SYSTEM.SKILLS //</h3>
+      <p class="skills-sub">Current tech stack and proficiency metrics.</p>
+    </div>
+
+    <div class="terminal-container">
+      <!-- Terminal Header (Mac/Linux Style) -->
+      <div class="terminal-header">
+        <div class="terminal-buttons">
+          <span class="btn close"></span>
+          <span class="btn min"></span>
+          <span class="btn max"></span>
+        </div>
+        <div class="terminal-title">root@cyber-portfolio:~</div>
+      </div>
+
+      <!-- Terminal Body -->
+      <div class="terminal-body">
+        
+        <!-- Command Line Typing -->
+        <div class="term-line init-wrapper">
+          <span class="prompt">root@system:~$</span> 
+          <span class="init-text">./initialize_skills.sh</span>
+        </div>
+        
+        <!-- Loading & Success -->
+        <div class="term-line loading-line">
+          <span class="sys-msg">> Running protocol... </span>
+          <span class="success-msg">[SUCCESS]</span>
+        </div>
+
+        <!-- The Directory Tree -->
+        <div class="tree-container">
+          <div class="term-line tree-line">.</div>
+          <div class="term-line tree-line">├── <span class="folder">Languages/</span></div>
+          <div class="term-line tree-line">│   ├── Python </div>
+          <div class="term-line tree-line">│   ├── C </div>
+          <div class="term-line tree-line">│   ├── JavaScript </span></div>
+          <div class="term-line tree-line">├── <span class="folder">Web Development/</span></div>
+          <div class="term-line tree-line">│   ├── MERN(MongoDB,Express.js,React.js,Node.js)</div>
+          <div class="term-line tree-line">│   ├── REST APIs </div>
+          <div class="term-line tree-line">│   ├── Git and GitHub </div>
+          <div class="term-line tree-line">└── <span class="folder">Machine Learning/</span></div>
+          <div class="term-line tree-line">    ├── Scikit-Learn </span></div>
+          <div class="term-line tree-line">    ├── Pandas </div>
+          <div class="term-line tree-line">    └── Numpy </div>
+          <div class="term-line tree-line">    └── Tensorflow </div>
+        </div>
+
+        <!-- Final Blinking Cursor -->
+        <div class="term-line final-prompt">
+          <span class="prompt">root@system:~$</span><span class="cursor">_</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
 
   <div class="side-nav">
     <a href="#home" class="side-nav-item" data-target="home">
@@ -484,6 +547,12 @@
     </a>
     <a href="#projects" class="side-nav-item" data-target="projects">
       <span class="nav-label">My projects</span>
+      <div class="line-container">
+        <div class="line-progress"></div>
+      </div>
+    </a>
+    <a href="#skills" class="side-nav-item" data-target="projects">
+      <span class="nav-label">Skills</span>
       <div class="line-container">
         <div class="line-progress"></div>
       </div>

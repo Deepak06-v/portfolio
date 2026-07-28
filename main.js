@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", () => { 
   // 0. Register GSAP Plugins First
   gsap.registerPlugin(ScrollTrigger);
   // 1. SELECT ALL DOM ELEMENTS
@@ -215,11 +215,6 @@ document.addEventListener("DOMContentLoaded", () => {
     stagger: 0.15,
     ease: "back.out(1.5)" 
   });
-// ==========================================
-  // TIMELINE SCROLL PROGRESS & NODE LIT-UP LOGIC
-  // ==========================================
-
-  // 1. Animate central line height based on scroll progress
   gsap.to(".timeline-line-progress", {
     height: "100%",
     ease: "none",
@@ -243,15 +238,7 @@ document.addEventListener("DOMContentLoaded", () => {
       onLeaveBack: () => item.classList.remove("active")
     });
   });
-  // ==========================================
-  // GSAP STACKING CARDS PINNING
-  // ==========================================
-  // ==========================================
-  // GSAP STACKING CARDS PINNING (BUTTER SMOOTH)
-  // ==========================================
-  // ==========================================
-  // GSAP STACKING CARDS (SMOOTH CARD SCALE-DOWN)
-  // ==========================================
+
   const projectCards = gsap.utils.toArray(".project-card");
 
   projectCards.forEach((card, i) => {
@@ -355,6 +342,42 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Start the auto-scroll loop
   autoScrollSlider();
+  // ==========================================
+  // TERMINAL MATRIX ANIMATION
+  // ==========================================
+  
+  // Create a timeline that triggers when the terminal scrolls into view
+  const termTl = gsap.timeline({
+    scrollTrigger: {
+      trigger: ".skills-terminal-section",
+      start: "top 75%", // Starts when the top of the terminal hits 75% down the screen
+      toggleActions: "play none none none" // Plays once and stays open
+    }
+  });
+
+  termTl
+    // 1. Type out the command (animates width from 0 to 100%)
+    .fromTo(".init-text", 
+      { width: 0 }, 
+      { width: "100%", duration: 1.2, ease: "steps(22)" } // "steps" makes it look like choppy typing
+    )
+    
+    // 2. Pause briefly, then show the loading & success line
+    .to(".loading-line", { opacity: 1, duration: 0.1 }, "+=0.3")
+    
+    // 3. Make the tree container active
+    .to(".tree-container", { opacity: 1, duration: 0.01 }, "+=0.2")
+    
+    // 4. Stagger reveal the ASCII tree lines super fast (like a real console)
+    .to(".tree-line", {
+      opacity: 1,
+      duration: 0.01,
+      stagger: 0.04, 
+      ease: "none"
+    })
+    
+    // 5. Show the final prompt line with the blinking cursor
+    .to(".final-prompt", { opacity: 1, duration: 0.1 }, "+=0.2");
 });
 // ==========================================
   // TIMELINE SIDE NAVIGATION LOGIC
